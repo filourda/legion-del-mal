@@ -72,3 +72,7 @@ Las debilidades de Spider-Man abarcan tanto puntos vulnerables físicos y tecnol
 - Sentido de la responsabilidad y culpa: Su obsesión por salvar a todos y no fallar a nadie lo lleva a asumir riesgos extremos y a ser fácilmente manipulable si un villano amenaza a inocentes.
 - Protección de su entorno civil: El temor a que descubran su identidad y ataquen a sus seres queridos (como Tía May o Mary Jane) es su mayor talón de Aquiles táctico.
 - Contención de fuerza: Contiene constantemente su fuerza física para no matar ni herir de gravedad a sus oponentes, lo que lo pone en desventaja inicial frente a enemigos letales.
+
+## Estrategia recomendada
+
+Para spiderman la estrategia recomendada es explotar sus debilidades emocionales y morales.
