@@ -1,0 +1,56 @@
+name: Crear release desde un tag
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  crear-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar el respositorio (Obtener historial completo)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generar notas de la versión
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          PREVIOUS_TAG=""
+          if git rev-parse "${COMMIT_SHA}^" >/dev/null 2>&1; then
+            PREVIOUS_TAG="$(git tag --list 'v*' --merged "${COMMIT_SHA}^" --sort=-version:refname | sed -n '1p')"
+          fi
+
+          {
+            echo "## Registro de cambios"
+            echo
+            if [ -n "$PREVIOUS_TAG" ]; then
+              echo "Cambios desde **$PREVIOUS_TAG**:"
+              git log --no-merges --format='- `%h` %s' "$PREVIOUS_TAG..$TAG_NAME"
+              echo
+              echo "### Archivos modificados"
+              git diff --name-status "$PREVIOUS_TAG...$TAG_NAME"
+            else
+              echo "Commits incluidos en esta primera versión:"
+              git log --no-merges --format='- `%h` %s' "$TAG_NAME"
+              echo
+              echo "### Archivos incluidos"
+              git ls-tree -r --name-only "$TAG_NAME"
+            fi
+          } > release-notes.md
+
+          cat release-notes.md
+
+      - name: Crear release en GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: gh release create "$TAG_NAME" --verify-tag --title "Release $TAG_NAME" --notes-file release-notes.md
