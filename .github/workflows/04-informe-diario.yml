@@ -48,9 +48,9 @@ jobs:
           **Métricas del día:**
           - Escudo electromagnético de Magneto: ${ESCUDO}% de capacidad
           - Drones de Brainiac activos: ${DRONES}/20
-          - Cobertura de vigilancia global: ${VIGILANCIA}%
-          **Inteligencia interceptada del día:**
-          > ${DATO}
+          - Cobertura de vigilancia global: ${VIGILANCIA}% 
+          **Inteligencia interceptada del día:** 
+          > ${DATO} 
           _Informe generado automáticamente por Brainiac v12.0_
           _"Los datos no mienten. Los seres orgánicos sí."_
           EOF
