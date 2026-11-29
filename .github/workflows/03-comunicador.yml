@@ -33,9 +33,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Instralar el transmisor de la Legión
+        run: sudo apt-get install -y cowsay
+
       - name: Imprimir inputs
         run: |
-          echo "Inputs"
-          echo "Villano: ${{inputs.villano}}"
-          echo "Nivel: ${{inputs.prioridad }}"
-          echo "Mensaje: ${{inputs.mensaje }}"
+          echo "====================================="
+          echo "      Transmisión Interceptada"
+          echo "====================================="
+          echo ""
+          echo "De: ${{inputs.villano}}"
+          echo ""
+          echo "Fecha: $(date -u + "%d/%m/%Y %H:%M:%S UTC")"
+          echo "--------------Mensaje--------------"
+          cowsay -f eyes "${{inputs.mensaje }}"
+          echo "--------- ${{inputs.villano}}----"
+          echo "..."
