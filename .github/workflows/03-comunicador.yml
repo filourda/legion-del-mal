@@ -28,6 +28,16 @@ on:
           - 🟢 Normal
           - 🟡 Alta
           - 🔴 Crítica
+      Tipocowsay:
+        description: "Tipo de visualización del mensaje"
+        required: true
+        type: choice
+        options:
+          - eyes
+          - tux
+          - dragon
+          - ghostbusters
+          - stegosaurus      
 jobs:
   transmitir-mensaje:
     runs-on: ubuntu-latest
@@ -46,6 +56,6 @@ jobs:
           echo ""
           echo "Fecha: $(date -u +"%d/%m/%Y - %H:%M UTC")"
           echo "--------------Mensaje--------------"
-          cowsay -f eyes "${{inputs.mensaje }}"
+          cowsay -f "${{inputs.Tipocowsay}}" "${{inputs.mensaje }}"
           echo "--------- ${{inputs.villano}}----"
           echo "..."
